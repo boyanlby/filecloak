@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>檔案偽裝與加密工具</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>檔案偽裝與加密工具</h1>
+      <p class="subtitle">本機離線處理，支援拖曳上傳與多檔自動 ZIP 打包。</p>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="image">偽裝成圖片</button>
+      <button class="tab-btn" data-tab="txt">加密成 TXT</button>
+      <button class="tab-btn" data-tab="restore">還原 / 解密</button>
+    </nav>
+    <section id="tab-image" class="panel active">
+      <div class="field">
+        <label>1. 目標檔案（必填，可拖曳或點選多個檔案）</label>
+        <div id="img-target-drop" class="drop-zone" tabindex="0"><p class="drop-title">將檔案拖曳到此處，或點擊選擇檔案</p><p class="drop-hint">支援多檔累加；2 個以上檔案將自動先打包為 ZIP</p><input type="file" id="img-target-file" multiple hidden /></div>
+        <div id="img-target-list" class="file-list"></div>
+      </div>
+      <div id="img-zip-name-field" class="field hidden"><label for="img-zip-name">打包後的 ZIP 檔名（還原時顯示）</label><input type="text" id="img-zip-name" value="bundle.zip" placeholder="例如：documents.zip" /></div>
+      <div class="field">
+        <label>2. 封面圖片（選填，留空則自動產生 PNG 圖檔）</label>
+        <div id="img-cover-drop" class="drop-zone compact" tabindex="0"><p class="drop-title">拖曳封面圖到此處，或點擊選擇（PNG / JPG / WebP）</p><input type="file" id="img-cover-file" accept="image/png,image/jpeg,image/webp" hidden /></div>
+        <div id="img-cover-list" class="file-list"></div>
+      </div>
+      <div class="field"><label for="img-password">3. 保護密碼（選填，輸入密碼將同步使用 AES-256 加密）</label><input type="password" id="img-password" placeholder="留空表示僅偽裝不加密" /></div>
+      <button id="btn-disguise" class="primary-btn">產生偽裝圖片並下載</button>
+    </section>
+    <section id="tab-txt" class="panel">
+      <div class="field"><label>1. 要加密的檔案（必填，可拖曳或點選多個檔案）</label><div id="txt-target-drop" class="drop-zone" tabindex="0"><p class="drop-title">將檔案拖曳到此處，或點擊選擇檔案</p><p class="drop-hint">支援多檔累加；2 個以上檔案將自動先打包為 ZIP</p><input type="file" id="txt-target-file" multiple hidden /></div><div id="txt-target-list" class="file-list"></div></div>
+      <div id="txt-zip-name-field" class="field hidden"><label for="txt-zip-name">打包後的 ZIP 檔名（還原時顯示）</label><input type="text" id="txt-zip-name" value="encrypted_bundle.zip" placeholder="例如：backup.zip" /></div>
+      <div class="field"><label for="txt-password">2. 設定加密密碼（必填）</label><input type="password" id="txt-password" placeholder="請輸入高強度密碼" /></div>
+      <div class="field"><label for="txt-password-confirm">3. 確認加密密碼</label><input type="password" id="txt-password-confirm" placeholder="請再次輸入密碼" /></div>
+      <button id="btn-encrypt-txt" class="primary-btn">加密並下載 TXT 檔</button>
+    </section>
+    <section id="tab-restore" class="panel">
+      <div class="field"><label>1. 偽裝圖片或加密 TXT 檔（自動辨識格式）</label><div id="restore-drop" class="drop-zone" tabindex="0"><p class="drop-title">將偽裝圖片或加密 TXT 拖曳到此處，或點擊選擇</p><p class="drop-hint">支援單檔與多檔打包版本還原</p><input type="file" id="restore-file" hidden /></div><div id="restore-list" class="file-list"></div></div>
+      <div class="field"><label for="restore-password">2. 輸入解密密碼（未加密的偽裝圖片可留空）</label><input type="password" id="restore-password" placeholder="請輸入當初設定的密碼" /></div>
+      <button id="btn-restore" class="primary-btn">還原原始檔案</button>
+    </section>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
